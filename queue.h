@@ -5,4 +5,6 @@
 
 int enqueue(int item);
 int dequeue(int *item);
+void enqueue_wait(int item);
+int dequeue_wait(void);
 #endif
