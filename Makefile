@@ -1,14 +1,14 @@
-minios: main.o process.o scheduler.o queue.o workers.o
-	gcc -Wall -pthread -o minios main.o process.o scheduler.o queue.o workers.o
+CC = gcc
+CFLAGS = -Wall -Iinclude
+SRC = $(wildcard src/*.c)
+OBJ = $(patsubst src/%.c, build/%.o, $(SRC))
 
-main.o: main.c process.h
-	gcc -Wall -c main.c
+minios: $(OBJ)
+	$(CC) $(CFLAGS) -pthread -o minios $(OBJ)
 
-process.0: process.c process.h
-	gcc -Wall -c process.c
-
-queue.o: queue.c queue.h
-	gcc -Wall -c queue.c
+build/%.o: src/%.c $(wildcard include/*.h)
+	mkdir -p build
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f minios *.o
+	rm -f minios build/*.o
