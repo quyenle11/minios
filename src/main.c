@@ -4,30 +4,20 @@
 #include <stdio.h>
 #include "workers.h"
 #include "memory.h"
+#include "paging.h"
 
-
-void test_memory(void)
+void test_paging(void)
 {
-    int a;
-    int b;
-    int c;
-    int d;
-    mem_init();
-    a = mem_alloc(100);
-    b = mem_alloc(200);
-    c = mem_alloc(300);
-    mem_free(b);
-    print_memory();
-    d = mem_alloc(150);
-    print_memory();
-    mem_free(a);
-    mem_free(c);
-    mem_free(d);
-    print_memory();
+    int pages[] = {0, 1, 2, 3, 4, 0};
+    int i;
+    paging_init();
+    for (i = 0; i < 6; i++)
+        printf("page %d -> %d\n", pages[i], access_address(pages[i] * PAGE_SIZE));
+    printf("faults %d\n", faults);
 }
 
 int main(void){
-    test_memory();
+    test_paging();
     return 0;
     
 }
