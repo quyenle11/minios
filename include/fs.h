@@ -17,4 +17,7 @@ void fs_init(void);
 int fs_create(const char *name);
 int fs_write(int f, const char *data, int len);
 int fs_read(int f, char *out);
+void fs_delete(int f);
+void fs_list(void);
+int fs_find(const char *name);
 #endif

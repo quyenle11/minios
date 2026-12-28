@@ -1,7 +1,7 @@
 #include <string.h>
 #include "fs.h"
 #include "disk.h"
-
+#include <stdio.h>
 Inode inodes[MAX_FILES];
 
 void fs_init(void){
@@ -58,4 +58,30 @@ int fs_read(int f, char *out){
     }
     out[copied] = '\0';
     return copied;
+}
+
+void fs_delete(int f){
+    int i;
+    for(i = 0; i< inodes[f].nblocks; i++){
+        free_block(inodes[f].blocks[i]);
+    }
+    inodes[f].nblocks = 0;
+    inodes[f].size = 0;
+    inodes[f].used =0;
+}
+
+void fs_list(void){
+    int i;
+    for ( i = 0; i< MAX_FILES; i++)
+        if (inodes[i].used)
+            printf("%s %d \n", inodes[i].name, inodes[i].size);
+}
+
+int fs_find(const char *name)
+{
+    int i;
+    for (i = 0; i < MAX_FILES; i++)
+        if (inodes[i].used && strcmp(inodes[i].name, name) == 0)
+            return i;
+    return -1;
 }
